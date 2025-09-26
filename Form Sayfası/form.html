@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstek ve Şikayet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="mainDiv">
+        <div class="form">
+                <label>Ad</label>
+                <input class="ad" id="ad" name="ad" type="text" placeholder="Adınız" required>
+
+                <label>Soyad</label>
+                <input class="soyad" id="soyad" name="soyad" type="text" placeholder="Soyadınız" required>
+
+                <label>TC Kimlik No</label>
+                <input class="tckno" id="tckno" name="tckno" type="text" placeholder="TC Kimlik Numaranız" required maxlength="11" pattern="\d{11}">
+                <label>Email</label>
+                <input class="email" id="email" name="email" type="email" placeholder="Email adresiniz" required>
+
+                <label>İstek/Şikayet</label>
+                <textarea class="şikayet" id="sikayet" name="sikayet" placeholder="İsteğinizi veya şikayetinizi yazınız" rows="4" required></textarea>
+                <label>Doğum Yılı</label>
+                <input class="doğum_yılı" id="doğum_yılı" name="doğum_yılı" type="number" placeholder="Doğum Yılınız" required min="1900" max="2024">
+
+                <button id="submit" onclick="gonder()">Gönder</button>
+        </div>
+    </div>
+</body>
+
+</html>
