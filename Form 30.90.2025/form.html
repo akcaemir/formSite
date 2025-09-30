@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstek ve Şikayet</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div class="mainDiv">
+        <div class="üstBilgi">
+            <div class="logoDiv">
+                <img class=kouSimge src="https://www.kocaeli.edu.tr/img/favicon.svg">
+            </div><h1>Kocaeli Üniversitesi Hastanesi Bilgi-İşlem Şikayet Sistemi</h1></div>
+        <div class="form">
+                <div class="name-surname">
+                    <div>
+                        <label>Ad</label>
+                        <input class="ad" id="ad" name="ad" type="text" placeholder="Adınız" required>
+                    </div>
+                    <div>
+                        <label>Soyad</label>
+                        <input class="ad" id="ad" name="ad" type="text" placeholder="Soyadınız" required>
+                    </div>
+                </div>
+                <label>Email</label>
+                <input class="email" id="email" name="email" type="email" placeholder="Email adresiniz" required>
+                <label>İstek/Şikayet</label>
+                <textarea class="şikayet" id="sikayet" name="sikayet" placeholder="İsteğinizi veya şikayetinizi yazınız" rows="4" required></textarea>
+                <button id="submit" onclick="kaydet()">Gönder</button>
+        </div>
+    </div>
+</body>
+
+</html>
