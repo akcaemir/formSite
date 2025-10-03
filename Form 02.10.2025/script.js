@@ -6,10 +6,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const email = document.getElementById('email');
     const message = document.getElementById('sikayet');
     const dosyaNo = document.getElementById('dosyaNo');
-    //dosyaNo.style.display = 'none';
+    const tur =  document.getElementById('tur');
+    const telefon = document.getElementById('telefon');
 
     function sendBackendRequest(request) {
-        if (!name.value || !surname.value || !email.value || !message.value) {
+        if (!name.value || !surname.value || !email.value || !message.value || (tur.value === '1' && !dosyaNo.value) || !telefon.value) {
             return;
         }
         fetch('http://localhost:8000/back.php', {
@@ -20,13 +21,13 @@ document.addEventListener('DOMContentLoaded', function () {
             body: request.convertToJSON()
         })
         .then(response => {
-            if (!response.success) {
-                throw new Error('Network response was not ok ' + response.statusText);
+            if (!response.ok) {
+                throw new Error('Network response was not ok ' + response.status);
             }
             return response.json();
         })
         .then(data => {
-            alert(data.name + " " + data.surname+ " " + data.message);
+            alert(data.message);
         })
         .catch(error => {
             console.error('There was a problem with the fetch operation:', error);
@@ -48,7 +49,7 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 
     window.updateForm = function(tur) {
-        if (tur.value === '1') {
+        if (tur.value === '0') {
             console.log('E-Nabız Şikayet seçildi');
             dosyaNo.style.display = 'block';
             dosyaNo.required = true;
@@ -60,7 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
     };
 });
 
-
+const turEnum = new Array();
+turEnum = ['Genel Şikayet', 'E-Nabız Şikayet'];
 
 
 

@@ -20,6 +20,9 @@ h2 {
 .form {
     display: flex;
     flex-direction: column;
+
+    max-height: 350px;
+    max-width: fit-content;
     margin-left: 10%;
     margin-right: 40%;
     padding-left: 5%;
@@ -75,6 +78,7 @@ input[type="submit"] {
     transition: background 0.2s;
     order: 5;
     width: fit-content;
+    max-height: fit-content;
     
 }
 .kouSimge {

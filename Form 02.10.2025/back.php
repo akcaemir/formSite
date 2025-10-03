@@ -22,10 +22,6 @@ $xlsx_path = $ini['xlsx_path'] ?? null;
 
 // --- Validate file path ---
 
-$spreadsheet = new Spreadsheet();
-
-
-
 // --- Only handle POST requests ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
@@ -34,13 +30,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $name = $data['name'] ?? '';
     $email = $data['email'] ?? '';
-    $password = $data['password'] ?? '';
     $surname = $data['surname'] ?? '';
     $dosyaNo = $data['dosyaNo'] ?? '';
+    $message = $data['message'] ?? '';
+    $created_at = date('Y-m-d H:i:s')??'';
+    $updated_at = date('Y-m-d H:i:s')??'';
     $tur = $data['tur'] ?? '';
+    $id= uniqid();
 
     // --- Validate required fields ---
-    if (empty($name) || empty($email) || empty($password) || empty($surname)) {
+    if (empty($name) || empty($email) || empty($surname)) {
         echo json_encode([
             'success' => false,
             'message' => 'Lütfen tüm zorunlu alanları doldurun.'
@@ -52,19 +51,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }*/
     // --- Write data to Excel ---
-    $sheet = $spreadsheet->getActiveSheet();
-    $nextRow = $sheet->getHighestRow() + 1;
+    try {
+        if (file_exists('şikayetler.xlsx')) {
+            $spreadsheet = IOFactory::load('şikayetler.xlsx');
+            $sheet = $spreadsheet->getActiveSheet();
+        } else {
+            $spreadsheet = new Spreadsheet();
+            $sheet = $spreadsheet->getActiveSheet();
+            // --- Set header row ---
+            $sheet->setCellValue('A1', 'Name');
+            $sheet->setCellValue('B1', 'Surname');
+            $sheet->setCellValue('C1', 'Email');
+            $sheet->setCellValue('D1', 'Tür');
+            $sheet->setCellValue('E1', 'Dosya No');
+            $sheet->setCellValue('F1', 'Message');
+            $sheet->setCellValue('G1', 'created_at');
+            $sheet->setCellValue('H1', 'updated_at');
+            
+            $writer = new Xlsx($spreadsheet);
+            $writer->save('şikayetler.xlsx');
+        }
 
-    $sheet->setCellValue('A' . $nextRow, $name);
-    $sheet->setCellValue('B' . $nextRow, $surname);
-    $sheet->setCellValue('C' . $nextRow, $email);
-    $sheet->setCellValue('D' . $nextRow, $password);
-    $sheet->setCellValue('E' . $nextRow, $dosyaNo);
-    $sheet->setCellValue('F' . $nextRow, $tur);
+        $nextRow = bosHucreDöndür($sheet);
 
-    // --- Save the spreadsheet ---
-    $writer = new Xlsx($spreadsheet);
-    $writer->save($xlsx_path);
+        $sheet->setCellValue('A' . $nextRow, $name);
+        $sheet->setCellValue('B' . $nextRow, $surname);
+        $sheet->setCellValue('C' . $nextRow, $email);
+        $sheet->setCellValue('E' . $nextRow, $dosyaNo);
+        $sheet->setCellValue('F' . $nextRow, $message);
+        $sheet->setCellValue('G' . $nextRow, $created_at);
+        $sheet->setCellValue('H' . $nextRow, $updated_at);
+    } catch (Exception $e) {
+        echo ''. $e->getMessage() .'';
+        exit;
+    }
+        // --- Save the spreadsheet ---
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('şikayetler.xlsx');
 
     // --- Success Response ---
     echo json_encode([
@@ -73,6 +96,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
     exit;
 }
+function bosHucreDöndür($worksheet) {
+    $row = 1;
+    while ($worksheet->getCell('A' . $row)->getValue() !== null && $worksheet->getCell('A' . $row)->getValue() !== '') {
+        $row++;
+        
+    }
+    return $row;
+}
+
 
 /*
 

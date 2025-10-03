@@ -14,14 +14,16 @@
         <div class="üstBilgi">
             <div class="logoDiv">
                 <img class=kouSimge src="https://www.kocaeli.edu.tr/img/favicon.svg">
-            </div><h1>Kocaeli Üniversitesi Hastanesi Bilgi-İşlem Şikayet Sistemi</h1></div>
+            </div><h1>Kocaeli Üniversitesi Hastanesi Hasta İstek Bildirim Sistemi</h1>
+        </div>
+    
         <div class="form">
             <div class="secim">
                 <label>İstek/Şikayet Türü</label>
                 <select class="formEntry" id="tur" name="tur" required=true onchange="updateForm(this)">
                     <option value="" disabled selected>Seçiniz</option>
-                    <option value="1">E-Nabız Şikayet</option>
-                    <option value="2">Genel Şikayet</option>
+                    <option value="0">E-Nabız Şikayet</option>
+                    <option value="1">Genel Şikayet</option>
                 </select>
             </div>
 
@@ -41,6 +43,10 @@
                 <input class="formEntry" id="email" name="email" type="email" placeholder="Email adresiniz" required>
             </div>
             <div>
+                <label>Telefon Numarası</label>
+                <input class="formEntry" id="telefon" name="telefon" type="tel" placeholder="Telefon Numaranız" required>
+            </div>
+            <div>
                 <input class="formEntry" id="dosyaNo" name="dosyaNo" type="dosyaNo" placeholder="Dosya Numaranız (Varsa)">
             </div>
             <div class="textarea-div">
@@ -49,6 +55,7 @@
             </div>
             
             <button id="submit" onclick="kaydet()">Gönder</button>
+            
         </div>
     </div>
 </body>
