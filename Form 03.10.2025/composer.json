@@ -1,0 +1,17 @@
+{
+    "name": "bim/form01.10.2025",
+    "autoload": {
+        "psr-4": {
+            "Bim\\Form01102025\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Emirhan",
+            "email": "emirhan.3339@gmail.com"
+        }
+    ],
+    "require": {
+        "phpoffice/phpspreadsheet": "^5.1"
+    }
+}
