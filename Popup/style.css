@@ -1,0 +1,283 @@
+body {
+     font-family: Arial, sans-serif;
+     margin: 0;
+     padding: 20px;
+     background-color: #f0f0f0;
+     overflow: hidden;
+}
+
+#openPopupBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.button{
+    overflow: hidden;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.popup-content {
+    background: #fff;
+    height: 80%;
+    width: 70%;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+    position: relative; /* add this */
+    overflow: hidden;
+}
+
+.popup-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width:300px;
+}
+
+.option-btn {
+     padding: 5px;
+     font-size: 14px;
+     background-color: #78b6f86c;
+     color: black;
+     border: solid;
+     border-radius: 10px;
+     cursor: pointer;
+     transition: background 0.2s;
+     max-width: 30%;
+     width: fit-content;
+}
+
+.option-btn:hover {
+    background-color: #529ff1b7;
+}
+
+.popup-message {
+    font-size: 14px;
+    color: #333;
+    min-height: 40px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.popup-footer {
+    text-align: center;
+    height: 50px;
+    vertical-align: bottom;
+}
+
+.close-btn {
+    padding: 8px 16px;
+    background-color: #3b3b3bd8;
+    color: #fefefe;
+    border: solid;
+    border-color: #333;
+    border-radius: 10%;
+    cursor: pointer;
+    align-items: center;
+}
+.popup-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+.background-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.1;
+}
+.popup-selector-message {
+    font-size: 14px;
+    color: #555;
+    min-height: 30px;
+    height: 95%;
+    display: flex;
+    align-items: center;
+    z-index: 101;
+}
+.popup-selector img {
+    width: 100%;
+    height: 100%;
+    margin-right: 8px;
+}
+.hidden {
+    display: none;
+}
+.explanation {
+    display: flex;                
+    align-items: center;          
+    justify-content: center;      
+    background-color: #fefefead;
+    padding: 10px;                
+    text-align: center;           
+    height: 80%;
+    width: 80%;
+    flex-direction: column;
+    border: solid;
+    border-radius: 30px; 
+}
+.linkButton img{
+    background-color: #09a35136;
+    border-radius: 25%;
+    width: 75px;
+    height: auto;
+}
+.linkButton{
+    padding: 4px;
+}
+.popup-header{
+    display: flex;
+    gap: 20%;
+}
+.popup-header img{
+    size: auto;
+}
+.appImageDiv {
+    margin-top: 10%;
+    max-width: 100%;
+    max-height: 50vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.appImageDiv img {
+    max-width: 40%;  /* or tweak to fit better */
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 20px;
+    margin: 20px;
+}
+.navigation{
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+
+}
+.navigation img{
+        height: 50px;
+}
+.navigation:hover{
+    cursor: pointer;
+
+}
+.close-btn:hover{
+    cursor: pointer;
+}
+.close-btn img{
+    height: 10px;
+    width: auto;
+}
+.flexC{
+    display:flex; 
+    gap:10%;
+}
+.default-page-info {
+    margin: 100px;
+    font-size: larger;
+}
+.message-footer{
+    margin-bottom: 5px;
+
+}
+.selected-message {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    flex: 1; 
+    overflow-y: auto;
+}
+/* Mobile-friendly styles */
+@media screen and (max-width: 768px) {
+    .popup-content {
+        width: 90%;
+        height: 90%;
+        padding: 15px;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+
+    .popup-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .popup-header img {
+        width: 60px;
+        height: auto;
+    }
+
+    .popup-selector {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+    }
+
+    .option-btn {
+        max-width: 40%;
+        font-size: 11px;
+    }
+
+    .navigation img {
+        height: 35px;
+    }
+
+    .explanation {
+        height: auto;
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+    }
+
+    .appImageDiv {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .appImageDiv img {
+        max-width: 80%;
+        margin: 10px 0;
+    }
+
+    .default-page-info {
+        margin: 20px 10px;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .message-footer h3,
+    .message-footer p {
+        font-size: 14px;
+    }
+
+    .linkButton img {
+        width: 60px;
+    }
+}

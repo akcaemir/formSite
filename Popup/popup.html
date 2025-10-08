@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Popup test</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="openPopupBtn">Randevu Al</button>
+
+  <div id="popup" class="popup-overlay hidden">
+    <div class="popup-content">
+    <div class="popup-background"><img class="background-img" src="./img/favicon.svg"></div>
+      <div class="popup-header"><img src="./img/favicon.svg" alt="KOÜ"><h1>Kocaeli Üniversitesi Randevu Servisleri</h1> </div>
+      <div class="popup-selector-message">
+        <div class="popup-selector">
+          <button class="option-btn" value="onlineRandevu"><img src="img/online.svg" alt="Online">Online Randevu</button>
+          <button class="option-btn" value="whatsappRandevu"><img src="img/whatsapp.svg" alt="Whatsapp">Whatsapp Randevu</button>
+          <button class="option-btn" value="telefonRandevu"><img src="img/phone.svg" alt="Telefon">Telefon Randevu</button>
+          <button class="option-btn" value="mobilUygulama"><img src="img/mobil.svg" alt="Mobil">Uygulama Randevu</button>
+        </div>
+        <button class="navigation" id="previous-button" data-direction="prev"><img src="img/previous.svg"></button>
+          <div id="explanation" class="explanation">
+            <div class="explanation-content"></div>
+          </div>
+          <button class="navigation" id="next-button" data-direction="next"><img src="img/next.svg"></button>
+        </div>
+      <div class="popup-footer">
+        <button id="closePopupBtn" class="close-btn">Kapat</button>      
+      </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
