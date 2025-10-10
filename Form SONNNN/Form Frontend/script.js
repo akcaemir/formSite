@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const select1 = document.getElementById('seçim1');
     const select2 = document.getElementById('seçim2');
     const apiLabel = document.getElementById('api-message');
+    const button = document.getElementById('submit');
     select2.disabled=true;
 
     let api = '';
@@ -116,6 +117,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     //<------------------------------------BackendRequestleri------------------------------>
     function sendBackendRequest(request) {
+        button.disabled = true;
 
         fetch(api, {
             method: 'POST',
@@ -126,7 +128,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         })
         .then(response => {
             if (!response.ok) {
-                document.getElementById('submit').disabled=true;
+                button.disabled=false;
                 apiLabel.textContent="Bir hata oluştu:" + response.status;
                 apiLabel.classList.remove('hidden')
                 throw new Error('Network response was not ok ' + response.status);
@@ -134,11 +136,13 @@ document.addEventListener('DOMContentLoaded', async function () {
             return response.json();
         })
         .then(data => {
+            button.disabled = true;
             alert("Şikayetiniz başarıyla gönderildi")
             window.location.href = 'http://hastane.kocaeli.edu.tr/#';
 
         })
         .catch(error => {
+            button.disabled = false;
             console.error('There was a problem with the fetch operation:', error);
             apiLabel.textContent="Bir hata oluştu:" + error.message;
             apiLabel.classList.remove('hidden')
@@ -147,6 +151,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     window.addEventListener('submit', function(event) {
         event.preventDefault();
+        button.disabled = true;
         const request = new MessageRequest(name.value, surname.value, imessage.value, idosyaNo.value,itelefon.value,select2.text);
         console.log(request.convertToJSON());
         sendBackendRequest(request);
