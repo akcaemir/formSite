@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İstek ve Şikayet</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="script.js"></script>
+</head>
+<body>
+    <div class="arkaplan"><img class="arkaplan" src="https://www.kocaeli.edu.tr/img/favicon.svg"></div>
+    <div class="mainDiv">
+        <div class="üstBilgi">
+            <div class="logoDiv">
+                <img class=kouSimge src="https://www.kocaeli.edu.tr/img/favicon.svg">
+            </div><h1>Kocaeli Üniversitesi Hastanesi Hasta İstek Bildirim Sistemi</h1>
+        </div>
+    
+        <form class="form" id="form">
+            <div class="seçim-div" id="seçim1-div">
+                <label >İstek/Şikayet Türü</label>
+                <select class="formEntry" id="seçim1" required>
+                    <option value="" disabled selected>Seçiniz</option>
+                </select>
+            </div>
+            <div class="seçim-div" id="seçim2-div">
+                <label>İstek/Şikayet Türü</label>
+                <select class="formEntry" id="seçim2" required >
+                    <option value="" disabled selected>Seçiniz</option>
+                </select>
+            </div>
+
+            
+            <div class="giris hidden" id="adSoyad" data-type="adSoyad">
+                <div>
+                    <label>Ad</label>
+                    <input class="formEntry" id="ad" name="ad" type="text" placeholder="Adınız" >
+                </div>
+                <div>
+                    <label>Soyad</label>
+                    <input class="formEntry" id="soyad" name="soyad" type="text" placeholder="Soyadınız" >
+                </div>
+            </div>
+            <div class="giris hidden"  id="email" data-type="email">
+                <label>Email</label>
+                <input class="formEntry" id="inputEmail" name="email" type="email" placeholder="Email adresiniz" >
+            </div>
+            <div class="giris hidden" id="telefon" data-type="telefon">
+                <label>Telefon Numarası</label>
+                <input class="formEntry" id="inputTelefon" name="telefon" type="tel" placeholder="Telefon Numaranız" >
+            </div>
+            <div class="giris hidden" id="dosyaNo" data-type="dosyaNo">
+                <label>Hasta veya Dosya Numaranız</label>
+                <input class="formEntry"  id="inputDosyaNo" name="dosyaNo" type="dosyaNo" placeholder="Hasta/Dosya Numarası">
+            </div>
+            <div class="giris hidden" id="notlar" data-type="notlar">
+                <label>Notlar</label>
+                <textarea class="formEntry" id="inputNotlar" name="sikayet" placeholder="İsteğinizi veya şikayetinizi yazınız" rows="4" ></textarea>
+            </div>
+            <label id="api-message" class="hidden"></label>
+            <button id="submit" type="submit">Gönder</button>
+            
+        </form>
+    </div>
+</body>
+
+</html>

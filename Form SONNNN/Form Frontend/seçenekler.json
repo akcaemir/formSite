@@ -1,0 +1,22 @@
+{
+  "enabız": [
+    { "value": "tetkik", "text": "Tetkik sonucum düşmedi", "alanlar": ["dosyaNo", "telefon"] },
+    { "value": "rapor", "text": "Raporum çıkmadı", "alanlar": ["dosyaNo", "telefon"] },
+    { "value": "reçete", "text": "Renkli Reçete", "alanlar": ["dosyaNo", "telefon"] }
+  ],
+  "genel": [
+    { "value": "kiosk", "text": "Kiosk çalışmıyordu", "alanlar": ["adSoyad", "telefon", "notlar"] },
+    { "value": "randevu", "text": "Online randevu Alamadım", "alanlar": ["adSoyad", "telefon", "notlar"] },
+    { "value": "ekran", "text": "Bilgi ekranı hatalı/çalışmıyor", "alanlar": ["adSoyad", "telefon", "notlar"] }
+  ],
+  "diğer": [
+    { "value": "bilgi", "text": "Bilgi Talebi", "alanlar": ["adSoyad", "notlar"] },
+    { "value": "diğer", "text": "Diğer", "alanlar": ["adSoyad", "notlar"] },
+    { "value": "test1", "text": "test1 deneme", "alanlar": ["dosyaNo","telefon" ,"notlar"] }
+  ],
+  "test": [
+    { "value": "test1", "text": "deneme1", "alanlar": ["adSoyad", "notlar","dosyaNo","telefon"] },
+    { "value": "test2", "text": "deneme2", "alanlar": ["adSoyad"] },
+    { "value": "test3", "text": "deneme3", "alanlar": [] }
+  ]
+}
