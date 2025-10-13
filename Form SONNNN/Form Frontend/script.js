@@ -12,8 +12,23 @@ document.addEventListener('DOMContentLoaded', async function () {
     const apiLabel = document.getElementById('api-message');
     const button = document.getElementById('submit');
     select2.disabled=true;
+    itelefon.addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+        if (!this.value.startsWith('05')) {
+          this.value = '05';
+        }
+        if (this.value.length > 11) {
+          this.value = this.value.slice(0, 11);
+        }
+     });
 
-    let api = '';
+     idosyaNo.addEventListener('input', function () {
+        if (this.value.length > 7) {
+          this.value = this.value.slice(0, 7);
+        }
+     });
+         
+     let api = '';
     try {
         const response = await fetch('/apiAdresi.json');
         const apiConfig = await response.json();
@@ -23,6 +38,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         console.error('Failed to load apiAdresi.json', e);
         return;
     }
+    
 
     let subtypeMap = {};
     try {
@@ -96,8 +112,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     select2.addEventListener('change', function(){
         console.log("second selection")
-        makeFieldsVisible();
-        
+        makeFieldsVisible();        
     });
 
 
@@ -118,7 +133,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     //<------------------------------------BackendRequestleri------------------------------>
     function sendBackendRequest(request) {
         button.disabled = true;
-
         fetch(api, {
             method: 'POST',
             headers: {
@@ -152,7 +166,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     window.addEventListener('submit', function(event) {
         event.preventDefault();
         button.disabled = true;
-        const request = new MessageRequest(name.value, surname.value, imessage.value, idosyaNo.value,itelefon.value,select2.text);
+        const request = new MessageRequest(name.value, surname.value, imessage.value, idosyaNo.value,itelefon.value, select2.value);
         console.log(request.convertToJSON());
         sendBackendRequest(request);
     });

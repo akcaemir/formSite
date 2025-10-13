@@ -74,8 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $sheet->setCellValue('B' . $nextRow, $tur);
         $sheet->setCellValue('C' . $nextRow, $name);
         $sheet->setCellValue('D' . $nextRow, $surname);
-        $sheet->setCellValue('F' . $nextRow, $phone);
-        $sheet->setCellValue('E' . $nextRow, $dosyaNo);
+        $sheet->setCellValue('E' . $nextRow, $phone);
+        $sheet->setCellValue('F' . $nextRow, $dosyaNo);
         $sheet->setCellValue('G' . $nextRow, $message);
         $sheet->setCellValue('H' . $nextRow, $created_at);
         $sheet->setCellValue('I' . $nextRow, $updated_at);

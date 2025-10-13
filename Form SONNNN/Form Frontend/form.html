@@ -48,9 +48,9 @@
             </div>
             <div class="giris hidden" id="telefon" data-type="telefon">
                 <label>Telefon Numarası</label>
-                <input class="formEntry" id="inputTelefon" name="telefon" type="tel" placeholder="Telefon Numaranız" >
+                <input class="formEntry" id="inputTelefon" name="telefon" type="tel" pattern="05[0-9]{9}" placeholder="Telefon Numaranız" >
             </div>
-            <div class="giris hidden" id="dosyaNo" data-type="dosyaNo">
+            <div class="giris hidden" id="dosyaNo" data-type="dosyaNo" pattern = "[0-9]{6,7}">
                 <label>Hasta veya Dosya Numaranız</label>
                 <input class="formEntry"  id="inputDosyaNo" name="dosyaNo" type="dosyaNo" placeholder="Hasta/Dosya Numarası">
             </div>
